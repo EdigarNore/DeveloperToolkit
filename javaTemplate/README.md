@@ -1,12 +1,18 @@
-# Java Templates
+# Basic Java Project
 
-Reusable Java code and project starters.
+A simple starting point for Java projects.
 
-## Planned templates
+## Files
+- Main.java — Contains the main method and starter code.
 
-- Basic Java project structure
-- Scanner input template
-- Object-Oriented Programming starter
-- Array of objects
-- CRUD operations
-- Database connection (JDBC)
+## How to Use
+1. Create a new Java project in Eclipse.
+2. Copy Main.java into the project's source folder.
+3. Run the program.
+
+## Output
+Welcome to my Java project!
+
+## Requirements
+- Java JDK
+- Eclipse IDE or another Java IDE
