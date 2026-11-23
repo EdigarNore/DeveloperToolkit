@@ -1,23 +1,27 @@
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public class DatabaseConnectionTest {
+public class DatabaseConnection {
 
-    public static void main(String[] args) {
+    private static final String URL = System.getenv("DB_URL");
+    private static final String USER = System.getenv("DB_USER");
+    private static final String PASSWORD = System.getenv("DB_PASSWORD");
 
-        Connection connection = DatabaseConnection.connect();
+    public static Connection connect() throws SQLException {
 
-        if (connection != null) {
-
-            try {
-                connection.close();
-
-                System.out.println("Database connection closed.");
-
-            } catch (SQLException e) {
-                System.out.println("Error closing connection: "
-                        + e.getMessage());
-            }
+        if (URL == null || USER == null || PASSWORD == null) {
+            throw new SQLException(
+                "Database environment variables are missing."
+            );
         }
+
+        Connection connection = DriverManager.getConnection(
+            URL, USER, PASSWORD
+        );
+
+        System.out.println("Database connected successfully!");
+
+        return connection;
     }
 }
