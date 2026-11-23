@@ -1,0 +1,24 @@
+class UppercaseAttributes(type):
+    def __new__(mcs, name, bases, attributes):
+        updated_attributes = {}
+
+        for key, value in attributes.items():
+            if not key.startswith("__"):
+                updated_attributes[key.upper()] = value
+            else:
+                updated_attributes[key] = value
+
+        return super().__new__(
+            mcs, name, bases, updated_attributes
+        )
+
+
+class Student(metaclass=UppercaseAttributes):
+    name = "Edgar"
+    course = "Computer Science"
+
+
+student = Student()
+
+print(student.NAME)
+print(student.COURSE)
