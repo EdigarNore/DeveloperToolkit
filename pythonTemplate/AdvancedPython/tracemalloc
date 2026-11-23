@@ -1,0 +1,23 @@
+import tracemalloc
+
+
+tracemalloc.start()
+
+# Create some data in memory
+numbers = [number for number in range(100000)]
+
+# Capture current memory usage and peak memory usage
+current, peak = tracemalloc.get_traced_memory()
+
+print(f"Current memory usage: {current / 1024:.2f} KB")
+print(f"Peak memory usage: {peak / 1024:.2f} KB")
+
+# Display the top memory allocation locations
+snapshot = tracemalloc.take_snapshot()
+
+print("\nTop memory allocation locations:")
+
+for statistic in snapshot.statistics("lineno")[:5]:
+    print(statistic)
+
+tracemalloc.stop()
