@@ -1,3 +1,6 @@
+from exceptions import InvalidMarkError
+
+
 class Student:
     def __init__(self, student_id, name, age):
         self.student_id = student_id
@@ -6,11 +9,16 @@ class Student:
         self.marks = []
 
     def add_mark(self, mark):
-        if 0 <= mark <= 100:
-            self.marks.append(mark)
-            print(f"Mark {mark} added successfully.")
-        else:
-            print("Invalid mark. Enter a value between 0 and 100.")
+        if not isinstance(mark, (int, float)) or isinstance(mark, bool):
+            raise InvalidMarkError("Mark must be a number.")
+
+        if not 0 <= mark <= 100:
+            raise InvalidMarkError(
+                "Mark must be between 0 and 100."
+            )
+
+        self.marks.append(mark)
+        print(f"Mark {mark} added successfully.")
 
     def calculate_average(self):
         if not self.marks:
