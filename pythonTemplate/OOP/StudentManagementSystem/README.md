@@ -1,31 +1,20 @@
 # Student Management System
 
-A Python project demonstrating Object-Oriented Programming
-concepts through a simple student management application.
+A beginner-friendly Python application demonstrating Object-Oriented Programming through a student management system.
 
 ## Features
 
 - Register students.
-- Store student details.
-- Add and manage marks.
+- Prevent duplicate student IDs.
+- Store student information.
+- Add marks with validation.
 - Calculate student averages.
 - Assign grades.
-- Display student records.
 - Search for students.
+- Remove students.
+- Handle custom application errors.
 
-## OOP Concepts Demonstrated
-
-- Classes and Objects
-- Constructors
-- Encapsulation
-- Inheritance
-- Polymorphism
-- Abstraction
-- Composition
-- Properties and Setters
-- SOLID Principles
-
-## Planned Project Structure
+## Project Structure
 
 ```text
 StudentManagementSystem/
@@ -34,4 +23,6 @@ StudentManagementSystem/
 ├── student.py
 ├── student_manager.py
 ├── grade_calculator.py
-└── exceptions.py
+├── exceptions.py
+├── requirements.txt
+└── .gitignore
