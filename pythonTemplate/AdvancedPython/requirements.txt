@@ -1,3 +1,4 @@
 python-dotenv
 tqdm
 colorama
+PyJWT
